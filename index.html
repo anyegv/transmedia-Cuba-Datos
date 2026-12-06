@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Un mes en Cuba: gira la ruleta</title>
+  <meta name="description" content="Juego interactivo: la ruleta te asigna una vida en Cuba. Administra su dinero durante un mes y compara con los datos.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="saltar" href="#pantalla">Ir al contenido</a>
+
+  <header id="hud" class="hud" hidden>
+    <div class="hud-fila">
+      <div class="hud-saldo">
+        <span class="hud-etq" id="hud-hogar">Saldo</span>
+        <span><output id="hud-saldo" aria-live="polite">0</output><span class="hud-moneda">CUP</span></span>
+      </div>
+      <div class="hud-tiempo">
+        <span class="hud-etq">Tiempo libre</span>
+        <div class="barra" role="progressbar" aria-label="Tiempo libre" aria-valuemin="0" aria-valuemax="24" aria-valuenow="24" id="hud-barra">
+          <div class="barra-relleno" id="hud-relleno"></div>
+        </div>
+        <output id="hud-horas">24 h</output>
+      </div>
+    </div>
+    <ol class="pasos" id="pasos" aria-label="Progreso"></ol>
+  </header>
+
+  <main id="pantalla" tabindex="-1">
+    <noscript>Este juego necesita JavaScript activado.</noscript>
+  </main>
+
+  <footer class="pie">
+    <button type="button" class="enlace" id="btn-sonido" aria-pressed="true">🔊 Sonido: sí</button>
+    <span aria-hidden="true"> · </span>
+    <button type="button" class="enlace" id="btn-fuentes">Fuentes de los datos</button>
+  </footer>
+
+  <dialog id="dlg-fuentes" class="dialogo">
+    <h2>Fuentes de los datos</h2>
+    <ul id="lista-fuentes"></ul>
+    <button type="button" class="btn" id="cerrar-fuentes">Cerrar</button>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
